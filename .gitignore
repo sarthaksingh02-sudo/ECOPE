@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+ecope_311_venv/
+venv/
+env/
+ENV/
+
+# Database
+*.db
+instance/
+database/
+
+# Model files (large)
+models/*.pt
+!models/yolov8n.pt
+models/*.pth
+models/*.onnx
+runs/
+
+# Training data (large)
+data/custom_training/
+data/face_training/
+data/yolo_training/
+data/training_images/
+
+# Evidence and static files
+static/evidence/
+static/thumbnails/
+test_results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+compatibility_fix.py
+
+# Environment variables
+.env
+.env.local
+
+# Cache
+.cache/

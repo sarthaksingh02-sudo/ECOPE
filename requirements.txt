@@ -1,0 +1,17 @@
+# Core ML & AI
+ultralytics==8.0.196
+mediapipe==0.10.14
+insightface==0.7.3
+
+# Computer Vision
+opencv-python==4.9.0.80
+
+# Backend & APIs
+flask==3.0.3
+
+# Database Utils
+sqlite-utils==3.36
+
+# Extra utilities
+numpy>=1.23.5
+pandas>=2.0.0

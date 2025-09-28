@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOPE Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+        .header { background: #2c3e50; color: white; padding: 1rem; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #3498db; }
+        .video-section { background: white; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: center; }
+        .recent-events { background: white; padding: 1rem; border-radius: 8px; }
+        .event-item { padding: 0.5rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .nav-links { text-align: center; margin: 1rem 0; }
+        .nav-links a { margin: 0 1rem; padding: 0.5rem 1rem; background: #3498db; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 ECOPE - Environmental Civic Profiling Engine</h1>
+        <p>Real-time Public Littering Detection & Behavioral Monitoring</p>
+    </div>
+
+    <div class="container">
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/events">Events Log</a>
+            <a href="/people">People Profiles</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ total_events }}</div>
+                <div>Total Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ total_people }}</div>
+                <div>People Tracked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ current_detections.objects|length }}</div>
+                <div>Objects Detected</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ current_detections.faces }}</div>
+                <div>Faces Detected</div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2>🔴 Live Detection Feed</h2>
+            <img src="{{ url_for('video_feed') }}" style="max-width: 100%; border-radius: 8px;">
+        </div>
+
+        <div class="recent-events">
+            <h2>📋 Recent Events</h2>
+            {% for event in recent_events %}
+            <div class="event-item">
+                <div>
+                    <strong>{{ event.event_type|title }}</strong> 
+                    ({{ event.severity }}) 
+                    {% if event.person_id %}by Person #{{ event.person_id }}{% endif %}
+                </div>
+                <div>{{ event.timestamp.strftime('%H:%M:%S') }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh stats every 5 seconds
+        setInterval(() => {
+            fetch('/api/stats')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Updated stats:', data);
+                });
+        }, 5000);
+    </script>
+</body>
+</html>
